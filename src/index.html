@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QRコード作成アプリ</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>QRコード作成</h1>
+
+    <div class="input-section">
+      <label for="text-input">テキストまたはURL</label>
+      <textarea id="text-input" placeholder="QRコードにしたいテキストやURLを入力"></textarea>
+      <div class="char-count"><span id="char-count">0</span> 文字</div>
+    </div>
+
+    <div class="options-section">
+      <div class="option-group">
+        <label for="size-select">サイズ</label>
+        <select id="size-select">
+          <option value="128">小 (128px)</option>
+          <option value="256" selected>中 (256px)</option>
+          <option value="512">大 (512px)</option>
+        </select>
+      </div>
+
+      <div class="option-group">
+        <label for="fg-color">前景色</label>
+        <input type="color" id="fg-color" value="#000000">
+      </div>
+
+      <div class="option-group">
+        <label for="bg-color">背景色</label>
+        <input type="color" id="bg-color" value="#ffffff">
+      </div>
+    </div>
+
+    <div class="qrcode-section">
+      <div id="qrcode-container">
+        <p class="placeholder-text">テキストを入力するとQRコードが表示されます</p>
+      </div>
+      <div id="url-display" class="url-display hidden">
+        <a id="url-link" href="#" target="_blank" rel="noopener noreferrer"></a>
+      </div>
+    </div>
+
+    <div class="download-section">
+      <button id="download-png" class="btn btn-primary" disabled>PNG ダウンロード</button>
+      <button id="download-svg" class="btn btn-secondary" disabled>SVG ダウンロード</button>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
